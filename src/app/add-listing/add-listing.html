@@ -1,0 +1,65 @@
+
+<div class="form-container">
+
+  <button (click)="goBack()" class="back-btn">← Back</button>
+
+  <h1>Add New Listing</h1>
+
+  <!-- 📘 [formGroup] connects form to this.form in component -->
+  <!-- (ngSubmit) fires when user clicks submit button -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <!-- TITLE -->
+    <div class="field">
+      <label>Title</label>
+      <input formControlName="title" placeholder="Cozy Studio" />
+      <!-- 📘 show error only if field touched AND invalid -->
+      @if (hasError('title', 'required')) {
+        <span class="error">Title is required</span>
+      }
+    </div>
+
+    <!-- LOCATION -->
+    <div class="field">
+      <label>Location</label>
+      <input formControlName="location" placeholder="New York, USA" />
+      @if (hasError('location', 'required')) {
+        <span class="error">Location is required</span>
+      }
+    </div>
+
+    <!-- PRICE -->
+    <div class="field">
+      <label>Price per night ($)</label>
+      <input formControlName="price" type="number" placeholder="120" />
+      @if (hasError('price', 'required')) {
+        <span class="error">Price is required</span>
+      }
+      @if (hasError('price', 'min')) {
+        <span class="error">Price must be at least $1</span>
+      }
+    </div>
+
+    <!-- RATING -->
+    <div class="field">
+      <label>Rating (1-5)</label>
+      <input formControlName="rating" type="number" placeholder="4.5" />
+      @if (hasError('rating', 'min')) {
+        <span class="error">Rating must be at least 1</span>
+      }
+      @if (hasError('rating', 'max')) {
+        <span class="error">Rating cannot exceed 5</span>
+      }
+    </div>
+
+    <!-- SUBMIT -->
+    <!-- 📘 [disabled] = disable button if form invalid -->
+    <button
+      type="submit"
+      class="submit-btn"
+      [disabled]="form.invalid">
+      Add Listing
+    </button>
+
+  </form>
+</div>

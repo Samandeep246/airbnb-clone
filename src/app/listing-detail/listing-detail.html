@@ -1,0 +1,23 @@
+@if (listing$ | async; as listing) {
+  <div class="detail-container">
+
+    <button (click)="goBack()" class="back-btn">← Back</button>
+
+    <img [src]="listing.image" [alt]="listing.title" class="detail-image" />
+
+    <div class="detail-info">
+      <h1>{{ listing.title }}</h1>
+      <p class="location">📍 {{ listing.location }}</p>
+      <div class="meta">
+        <span>⭐ {{ listing.rating }} rating</span>
+        <span class="price">${{ listing.price }} / night</span>
+      </div>
+    </div>
+
+  </div>
+} @else {
+  <!-- shows while waiting for data -->
+  <div class="loading">
+    <p>Loading...</p>
+  </div>
+}

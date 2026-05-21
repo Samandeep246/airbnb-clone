@@ -1,0 +1,32 @@
+<div class="header">
+  <h1>Airbnb Clone 🏡</h1>
+  <button (click)="goToAddListing()" class="add-btn">+ Add Listing</button>
+</div>
+
+<input
+  #searchInput
+  [formControl]="searchControl"
+  placeholder="Search by name or location..."
+  class="search-input"
+/>
+
+<div class="listings-grid">
+  @if (filteredListings$ | async; as listings) {
+    @for (listing of listings; track listing.title; let i = $index) {
+      <app-listing-card
+        [id]="i"
+        [title]="listing.title"
+        [location]="listing.location"
+        [price]="listing.price"
+        [rating]="listing.rating"
+        [image]="listing.image"
+        (cardClicked)="onCardClicked($event)">
+      </app-listing-card>
+    }
+  } @else {
+    <div class="spinner-container">
+      <div class="spinner"></div>
+      <p>Loading listings...</p>
+    </div>
+  }
+</div>
